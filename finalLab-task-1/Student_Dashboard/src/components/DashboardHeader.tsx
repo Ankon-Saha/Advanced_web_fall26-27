@@ -1,32 +1,46 @@
-
-import PropTypes from "prop-types";
+import PropTypes from "prop-types"
 
 interface DashboardHeaderProps {
-    title: string;
-    tagline: string;
+    title: string,
+    tagline: string
 }
 
-function DashboardHeader({ title, tagline }: DashboardHeaderProps) {
+export default function DashboardHeader({ title, tagline }: DashboardHeaderProps) {
     return (
-        <header className="dashboard-header">
+        <>
+            <header>
+                <h1 style={{
+                    color: "#222",
+                    fontSize: "36px",
+                    margin: "0 0 10px"
+                }}>
+                    {title}
+                </h1>
 
-            <h1>{title}</h1>
-            <p>{tagline}</p>
+                <p style={{
+                    color: "#666",
+                    fontSize: "16px",
+                    marginBottom: "20px"
+                }}>
+                    {tagline}
+                </p>
 
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#students">Students</a>
-                <a href="#courses">Courses</a>
-                <a href="#about">About</a>
-            </nav>
-
-        </header>
-    );
+                <nav style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "20px"
+                }}>
+                    <a href="#home" style={{ color: "#aa3bff", textDecoration: "none" }}>Home</a>
+                    <a href="#students" style={{ color: "#aa3bff", textDecoration: "none" }}>Students</a>
+                    <a href="#courses" style={{ color: "#aa3bff", textDecoration: "none" }}>Courses</a>
+                    <a href="#about" style={{ color: "#aa3bff", textDecoration: "none" }}>About</a>
+                </nav>
+            </header>
+        </>
+    )
 }
 
 DashboardHeader.propTypes = {
     title: PropTypes.string.isRequired,
-    tagline: PropTypes.string.isRequired,
-};
-
-export default DashboardHeader;
+    tagline: PropTypes.string.isRequired
+}
