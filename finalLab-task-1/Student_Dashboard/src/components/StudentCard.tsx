@@ -1,14 +1,16 @@
-import PropTypes from "prop-types"
+import PropTypes from "prop-types";
+import CourseTag from "./CourseTag";
 
 interface StudentCardProps {
     name: string,
     id: string,
     avatar: string,
     gpa: number,
-    major: string
+    major: string,
+    courses: string[]
 }
 
-export default function StudentCard({ name, id, avatar, gpa, major }: StudentCardProps) {
+export default function StudentCard({ name, id, avatar, gpa, major, courses }: StudentCardProps) {
     return (
         <>
             <div className="student-card">
@@ -17,15 +19,25 @@ export default function StudentCard({ name, id, avatar, gpa, major }: StudentCar
                 <p>Student ID: {id}</p>
                 <p>GPA: {gpa}</p>
                 <p>Major: {major}</p>
+
+                <h4>Enrolled Courses:</h4>
+                {courses.map((course, index) => (
+                    <CourseTag
+                        key={index}
+                        courseName={course}
+                        color="gray"
+                    />
+                ))}
             </div>
         </>
     )
 }
 
-StudentCard.propTypes = {
+StudentCard.proptypes = {
     name: PropTypes.string.isRequired,
     id: PropTypes.string.isRequired,
     avatar: PropTypes.string.isRequired,
     gpa: PropTypes.number.isRequired,
-    major: PropTypes.string.isRequired
+    major: PropTypes.string.isRequired,
+    courses: PropTypes.arrayOf(PropTypes.string).isRequired
 }

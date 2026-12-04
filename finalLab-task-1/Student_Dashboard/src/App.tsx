@@ -3,10 +3,11 @@ import StudentCard from "./components/StudentCard"
 
 const stu1 = {
   name: "ANKON SAHA",
-  id: "23-54172-3",
+  id: "23-54172-3.",
   avatar: "https://i.pravatar.cc/150?img=11",
   gpa: 3.75,
-  major: "Software Engineer"
+  major: "Software Engineer",
+  courses: ["React", "TypeScript", "Database"]
 }
 
 const stu2 = {
@@ -14,7 +15,8 @@ const stu2 = {
   id: "23-99890-1",
   avatar: "https://i.pravatar.cc/150?img=12",
   gpa: 4.00,
-  major: "Computer Science"
+  major: "Computer Science",
+  courses: ["Java", "Python", "Data Structure"]
 }
 
 const stu3 = {
@@ -22,7 +24,8 @@ const stu3 = {
   id: "23-993889-2",
   avatar: "https://i.pravatar.cc/150?img=13",
   gpa: 3.50,
-  major: "Software Engineering"
+  major: "Software Engineering",
+  courses: ["C++", "HTML", "CSS"]
 }
 
 const stu4 = {
@@ -30,7 +33,8 @@ const stu4 = {
   id: "23-54172-3",
   avatar: "https://i.pravatar.cc/150?img=14",
   gpa: 3.60,
-  major: "Information Technology"
+  major: "Information Technology",
+  courses: ["Networking", "Operating System", "Linux"]
 }
 
 export default function App() {
@@ -44,6 +48,7 @@ export default function App() {
         avatar={stu1.avatar}
         gpa={stu1.gpa}
         major={stu1.major}
+        courses={stu1.courses}
       />
 
       <StudentCard
@@ -52,6 +57,7 @@ export default function App() {
         avatar={stu2.avatar}
         gpa={stu2.gpa}
         major={stu2.major}
+        courses={stu2.courses}
       />
 
       <StudentCard
@@ -60,6 +66,7 @@ export default function App() {
         avatar={stu3.avatar}
         gpa={stu3.gpa}
         major={stu3.major}
+        courses={stu3.courses}
       />
 
       <StudentCard
@@ -68,8 +75,9 @@ export default function App() {
         avatar={stu4.avatar}
         gpa={stu4.gpa}
         major={stu4.major}
+        courses={stu4.courses}
       />
-
     </>
   )
 }
+
