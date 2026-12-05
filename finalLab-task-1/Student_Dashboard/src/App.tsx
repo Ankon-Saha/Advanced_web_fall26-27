@@ -2,6 +2,8 @@
 import StudentCard from "./components/StudentCard"
 import StatBadge from "./components/StatBadge"
 import DashboardHeader from "./components/DashboardHeader"
+import { useEffect, useState } from "react"
+
 
 const stu1 = {
   name: "ANKON SAHA",
@@ -9,6 +11,7 @@ const stu1 = {
   avatar: "https://i.pravatar.cc/150?img=11",
   gpa: 3.75,
   major: "Software Engineer",
+
   courses: ["React", "TypeScript", "Database"]
 }
 
@@ -18,6 +21,7 @@ const stu2 = {
   avatar: "https://i.pravatar.cc/150?img=12",
   gpa: 4.00,
   major: "Computer Science",
+
   courses: ["Java", "Python", "Data Structure"]
 }
 
@@ -27,6 +31,7 @@ const stu3 = {
   avatar: "https://i.pravatar.cc/150?img=13",
   gpa: 3.50,
   major: "Software Engineering",
+
   courses: ["C++", "HTML", "CSS"]
 }
 
@@ -36,10 +41,31 @@ const stu4 = {
   avatar: "https://i.pravatar.cc/150?img=14",
   gpa: 3.60,
   major: "Information Technology",
+
   courses: ["Networking", "Operating System", "Linux"]
 }
 
 export default function App() {
+
+  let [students, setStudents] = useState<any[]>([])
+  let [loading, setLoading] = useState<boolean>(true)
+
+  useEffect(() => {
+    setTimeout(() => {
+      setStudents([stu1, stu2, stu3, stu4])
+      setLoading(false)
+    }, 1500)
+  }, [])
+
+  if (loading) {
+    return (
+      <div>
+        <div className="loader"></div>
+        <h2>Loading Students...</h2>
+      </div>
+    )
+  }
+
   return (
     <>
       <DashboardHeader
@@ -52,42 +78,18 @@ export default function App() {
         <StatBadge label="Average GPA" value={3.95} />
       </div>
 
+      {students.map((student, index) => (
+        <StudentCard
+          key={index}
+          name={student.name}
+          id={student.id}
+          avatar={student.avatar}
+          gpa={student.gpa}
+          major={student.major}
+          courses={student.courses}
+        />
+      ))}
 
-      <StudentCard
-        name={stu1.name}
-        id={stu1.id}
-        avatar={stu1.avatar}
-        gpa={stu1.gpa}
-        major={stu1.major}
-        courses={stu1.courses}
-      />
-
-      <StudentCard
-        name={stu2.name}
-        id={stu2.id}
-        avatar={stu2.avatar}
-        gpa={stu2.gpa}
-        major={stu2.major}
-        courses={stu2.courses}
-      />
-
-      <StudentCard
-        name={stu3.name}
-        id={stu3.id}
-        avatar={stu3.avatar}
-        gpa={stu3.gpa}
-        major={stu3.major}
-        courses={stu3.courses}
-      />
-
-      <StudentCard
-        name={stu4.name}
-        id={stu4.id}
-        avatar={stu4.avatar}
-        gpa={stu4.gpa}
-        major={stu4.major}
-        courses={stu4.courses}
-      />
     </>
   )
 }
