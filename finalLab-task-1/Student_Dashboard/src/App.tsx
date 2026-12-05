@@ -63,6 +63,11 @@ export default function App() {
     student.name.toLowerCase().includes(query.toLowerCase()) ||
     student.major.toLowerCase().includes(query.toLowerCase()))
 
+  useEffect(() => {
+    document.title = `Dashboard - ${filterStudent.length}
+    ${filterStudent.length === 1 ? "Student" : "Students"}`
+  }, [filterStudent.length])
+
 
   if (loading) {
     return (
