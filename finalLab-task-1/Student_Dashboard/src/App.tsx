@@ -3,7 +3,8 @@ import StudentCard from "./components/StudentCard"
 import StatBadge from "./components/StatBadge"
 import DashboardHeader from "./components/DashboardHeader"
 import { useEffect, useState } from "react"
-import SearchBar from "./components/SearchBar";
+import SearchBar from "./components/SearchBar"
+import SortControls from "./components/SortControls"
 
 
 const stu1 = {
@@ -51,6 +52,8 @@ export default function App() {
   let [students, setStudents] = useState<any[]>([])
   let [loading, setLoading] = useState<boolean>(true)
   let [query, setQuery] = useState<string>("")
+  let [favorites, setFavorites] = useState<string[]>([])
+  let [sortBy, setSortBy] = useState<string>("default")
 
   useEffect(() => {
     setTimeout(() => {
@@ -59,15 +62,23 @@ export default function App() {
     }, 1500)
   }, [])
 
-  let filterStudent = students.filter((student) =>
+  let filteredStudents = students.filter((student) =>
     student.name.toLowerCase().includes(query.toLowerCase()) ||
-    student.major.toLowerCase().includes(query.toLowerCase()))
+    student.major.toLowerCase().includes(query.toLowerCase()) ||
+    student.id.toLowerCase().includes(query.toLowerCase()))
+
+  let sortedStudents = [...filteredStudents]
+  if (sortBy === "name") {
+    sortedStudents.sort((a, b) => a.name.localeCompare(b.name))
+  }
+  else if (sortBy === "gpa") {
+    sortedStudents.sort((a, b) => b.gpa - a.gpa)
+  }
 
   useEffect(() => {
-    document.title = `Dashboard - ${filterStudent.length}
-    ${filterStudent.length === 1 ? "Student" : "Students"}`
-  }, [filterStudent.length])
-
+    document.title = `Dashboard - ${filteredStudents.length} 
+    ${filteredStudents.length === 1 ? "Student" : "Students"}`
+  }, [filteredStudents.length])
 
   if (loading) {
     return (
@@ -83,16 +94,22 @@ export default function App() {
       <DashboardHeader
         title="Student Dashboard"
         tagline="Manage Your Academic Journey"
+        totalFavorites={favorites.length}
       />
 
-      <SearchBar query={query} setQuery={setQuery} />
+      <SearchBar
+        query={query}
+        setQuery={setQuery}
+      />
+
+      <SortControls setSortBy={setSortBy} />
 
       <div style={{ display: "flex", gap: "10px" }}>
         <StatBadge label="Total Credits" value={148} />
         <StatBadge label="Average GPA" value={3.95} />
       </div>
 
-      {filterStudent.map((student, index) => (
+      {sortedStudents.map((student, index) => (
         <StudentCard
           key={index}
           name={student.name}
@@ -101,10 +118,18 @@ export default function App() {
           gpa={student.gpa}
           major={student.major}
           courses={student.courses}
+
+          isFavorite={favorites.includes(student.id)}
+          onToggleFavorite={() => {
+            if (favorites.includes(student.id)) {
+              setFavorites(favorites.filter((id) => id !== student.id))
+            } else {
+              setFavorites([...favorites, student.id])
+            }
+          }}
         />
       ))}
 
     </>
   )
 }
-
