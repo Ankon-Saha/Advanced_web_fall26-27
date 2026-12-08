@@ -12,9 +12,9 @@ import AddStudentForm from "./components/AddStudentForm"
 
 
 const stu1 = {
-  name: "ANANTA SAHA",
-  id: "23-54171-3.",
-  avatar: "/ananta.jpg",
+  name: "ANKON SAHA",
+  id: "23-54172-3.",
+  avatar: "https://i.pravatar.cc/150?img=11",
   gpa: 3.75,
   major: "Software Engineer",
 
