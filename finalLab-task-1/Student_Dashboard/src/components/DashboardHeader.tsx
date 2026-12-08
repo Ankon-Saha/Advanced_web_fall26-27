@@ -10,9 +10,9 @@ interface DashboardHeaderProps {
 
 export default function DashboardHeader({ title, tagline, totalFavorites }: DashboardHeaderProps) {
 
-    let context = useContext(ThemeContext)
-    let theme = context.theme
-    let toggleTheme = context.toggleTheme
+    const context = useContext(ThemeContext)
+    const theme = context?.theme ?? "light"
+    const toggleTheme = context?.toggleTheme
 
     return (
         <>

@@ -2,24 +2,26 @@
 import StudentCard from "./components/StudentCard"
 import StatBadge from "./components/StatBadge"
 import DashboardHeader from "./components/DashboardHeader"
-import { useEffect, useState } from "react"
+import { useEffect, useState, useContext } from "react"
 import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
-import { useContext } from "react"
 import { ThemeContext } from "./context/ThemeContext"
+import { StudentContext } from "./context/StudentContext"
+import type { Student } from "./context/StudentContext"
 
 
-const stu1 = {
-  name: "ANKON SAHA",
-  id: "23-54172-3.",
-  avatar: "https://i.pravatar.cc/150?img=11",
+
+const stu1: Student = {
+  name: "ANANTA SAHA",
+  id: "23-54171-3.",
+  avatar: "/ananta.jpg",
   gpa: 3.75,
   major: "Software Engineer",
 
   courses: ["React", "TypeScript", "Database"]
 }
 
-const stu2 = {
+const stu2: Student = {
   name: "MR. SAM",
   id: "23-99890-1",
   avatar: "https://i.pravatar.cc/150?img=12",
@@ -29,7 +31,7 @@ const stu2 = {
   courses: ["Java", "Python", "Data Structure"]
 }
 
-const stu3 = {
+const stu3: Student = {
   name: "MR. BUG",
   id: "23-993889-2",
   avatar: "https://i.pravatar.cc/150?img=13",
@@ -39,7 +41,7 @@ const stu3 = {
   courses: ["C++", "HTML", "CSS"]
 }
 
-const stu4 = {
+const stu4: Student = {
   name: "RAHIM AHMED",
   id: "23-54172-3",
   avatar: "https://i.pravatar.cc/150?img=14",
@@ -51,28 +53,35 @@ const stu4 = {
 
 export default function App() {
 
-  let context = useContext(ThemeContext)
-  let theme = context.theme
+  const themeContext = useContext(ThemeContext)
+  const theme = themeContext?.theme ?? "light"
 
-  let [students, setStudents] = useState<any[]>([])
-  let [loading, setLoading] = useState<boolean>(true)
-  let [query, setQuery] = useState<string>("")
-  let [favorites, setFavorites] = useState<string[]>([])
-  let [sortBy, setSortBy] = useState<string>("default")
+  const context = useContext(StudentContext)
+
+  const students = context?.students ?? []
+  const setStudents = context?.setStudents
+
+  const query = context?.query ?? ""
+
+  const favorites = context?.favorites ?? []
+  const sortBy = context?.sortBy ?? "default"
+
+  const [loading, setLoading] = useState<boolean>(true)
 
   useEffect(() => {
-    setTimeout(() => {
-      setStudents([stu1, stu2, stu3, stu4])
+    const timer = setTimeout(() => {
+      setStudents?.([stu1, stu2, stu3, stu4])
       setLoading(false)
     }, 1500)
-  }, [])
+    return () => clearTimeout(timer)
+  }, [setStudents])
 
-  let filteredStudents = students.filter((student) =>
+  const filteredStudents = students.filter((student) =>
     student.name.toLowerCase().includes(query.toLowerCase()) ||
     student.major.toLowerCase().includes(query.toLowerCase()) ||
     student.id.toLowerCase().includes(query.toLowerCase()))
 
-  let sortedStudents = [...filteredStudents]
+  const sortedStudents = [...filteredStudents]
   if (sortBy === "name") {
     sortedStudents.sort((a, b) => a.name.localeCompare(b.name))
   }
@@ -108,12 +117,9 @@ export default function App() {
         totalFavorites={favorites.length}
       />
 
-      <SearchBar
-        query={query}
-        setQuery={setQuery}
-      />
+      <SearchBar />
 
-      <SortControls setSortBy={setSortBy} />
+      <SortControls />
 
       <div style={{ display: "flex", gap: "10px" }}>
         <StatBadge label="Total Credits" value={148} />
@@ -129,15 +135,6 @@ export default function App() {
           gpa={student.gpa}
           major={student.major}
           courses={student.courses}
-
-          isFavorite={favorites.includes(student.id)}
-          onToggleFavorite={() => {
-            if (favorites.includes(student.id)) {
-              setFavorites(favorites.filter((id) => id !== student.id))
-            } else {
-              setFavorites([...favorites, student.id])
-            }
-          }}
         />
       ))}
 
