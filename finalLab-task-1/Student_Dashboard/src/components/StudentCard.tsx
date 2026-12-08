@@ -15,17 +15,17 @@ interface StudentCardProps {
 
 export default function StudentCard({ name, id, avatar, gpa, major, courses }: StudentCardProps) {
 
-    const context = useContext(StudentContext)
-    const favorites = context?.favorites ?? []
-    const setFavorites = context?.setFavorites
-    const isFavorite = favorites.includes(id)
+    let context = useContext(StudentContext)
+    let favorites = context.favorites
+    let setFavorites = context.setFavorites
+    let isFavorite = favorites.includes(id)
 
     function onToggleFavorite() {
         if (isFavorite) {
-            setFavorites?.(favorites.filter((studentId) => studentId !== id))
+            setFavorites(favorites.filter((studentId: string) => studentId !== id))
         }
         else {
-            setFavorites?.([...favorites, id])
+            setFavorites([...favorites, id])
         }
     }
 

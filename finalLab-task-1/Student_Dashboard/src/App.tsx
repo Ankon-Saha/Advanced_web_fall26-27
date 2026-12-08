@@ -7,11 +7,11 @@ import SearchBar from "./components/SearchBar"
 import SortControls from "./components/SortControls"
 import { ThemeContext } from "./context/ThemeContext"
 import { StudentContext } from "./context/StudentContext"
-import type { Student } from "./context/StudentContext"
+import AddStudentForm from "./components/AddStudentForm"
 
 
 
-const stu1: Student = {
+const stu1 = {
   name: "ANANTA SAHA",
   id: "23-54171-3.",
   avatar: "/ananta.jpg",
@@ -21,7 +21,7 @@ const stu1: Student = {
   courses: ["React", "TypeScript", "Database"]
 }
 
-const stu2: Student = {
+const stu2 = {
   name: "MR. SAM",
   id: "23-99890-1",
   avatar: "https://i.pravatar.cc/150?img=12",
@@ -31,7 +31,7 @@ const stu2: Student = {
   courses: ["Java", "Python", "Data Structure"]
 }
 
-const stu3: Student = {
+const stu3 = {
   name: "MR. BUG",
   id: "23-993889-2",
   avatar: "https://i.pravatar.cc/150?img=13",
@@ -41,7 +41,7 @@ const stu3: Student = {
   courses: ["C++", "HTML", "CSS"]
 }
 
-const stu4: Student = {
+const stu4 = {
   name: "RAHIM AHMED",
   id: "23-54172-3",
   avatar: "https://i.pravatar.cc/150?img=14",
@@ -53,35 +53,35 @@ const stu4: Student = {
 
 export default function App() {
 
-  const themeContext = useContext(ThemeContext)
-  const theme = themeContext?.theme ?? "light"
+  let themeContext = useContext(ThemeContext)
+  let theme = themeContext.theme
 
-  const context = useContext(StudentContext)
+  let context = useContext(StudentContext)
 
-  const students = context?.students ?? []
-  const setStudents = context?.setStudents
+  let students = context.students
+  let setStudents = context.setStudents
 
-  const query = context?.query ?? ""
+  let query = context.query
+  let setQuery = context.setQuery
 
-  const favorites = context?.favorites ?? []
-  const sortBy = context?.sortBy ?? "default"
+  let favorites = context.favorites
+  let sortBy = context.sortBy
 
-  const [loading, setLoading] = useState<boolean>(true)
+  let [loading, setLoading] = useState<boolean>(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setStudents?.([stu1, stu2, stu3, stu4])
+    setTimeout(() => {
+      setStudents([stu1, stu2, stu3, stu4])
       setLoading(false)
     }, 1500)
-    return () => clearTimeout(timer)
-  }, [setStudents])
+  }, [])
 
-  const filteredStudents = students.filter((student) =>
+  let filteredStudents = students.filter((student: any) =>
     student.name.toLowerCase().includes(query.toLowerCase()) ||
     student.major.toLowerCase().includes(query.toLowerCase()) ||
     student.id.toLowerCase().includes(query.toLowerCase()))
 
-  const sortedStudents = [...filteredStudents]
+  let sortedStudents = [...filteredStudents]
   if (sortBy === "name") {
     sortedStudents.sort((a, b) => a.name.localeCompare(b.name))
   }
@@ -116,6 +116,8 @@ export default function App() {
         tagline="Manage Your Academic Journey"
         totalFavorites={favorites.length}
       />
+
+      <AddStudentForm />
 
       <SearchBar />
 

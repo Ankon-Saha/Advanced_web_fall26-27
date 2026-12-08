@@ -1,13 +1,10 @@
 
-import { useState, type ReactNode } from "react"
-import { ThemeContext, type Theme } from "./ThemeContext"
+import { createContext, useState } from "react"
 
-interface ThemeProviderProps {
-    children: ReactNode
-}
+export const ThemeContext = createContext<any>(null)
 
-export default function ThemeProvider({ children }: ThemeProviderProps) {
-    const [theme, setTheme] = useState<Theme>("light")
+export default function ThemeProvider({ children }: any) {
+    let [theme, setTheme] = useState<string>("light")
     function toggleTheme() {
         if (theme === "light") {
             setTheme("dark")
